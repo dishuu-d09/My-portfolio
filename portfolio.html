@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dishant Kumar — Generative AI & Web Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Manrope:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   STEP 1: CSS VARIABLES
+========================================================== */
+:root {
+  --bg-main: #020403;
+  --bg-card: #141413;
+  --bg-secondary: #1A2324;
+
+  --accent-brown: #5F2E1B;
+  --accent-light: #C08560;
+
+  --text-white: #ECE8E1;
+  --text-gray: #A39E93;
+  --text-muted: #6B675E;
+
+  --border-light: rgba(236, 232, 225, 0.09);
+
+  --font-heading: "Syne", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --font-hand: "Caveat", cursive;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --section-padding: clamp(90px, 12vw, 150px);
+
+  --img-ratio: 16 / 10;
+}
+
+/* ==========================================================
+   STEP 2: RESET
+========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background-color: var(--accent-brown);
+  color: var(--text-white);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-secondary);
+  border-radius: 9px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-brown);
+}
+
+:focus-visible {
+  outline: 1px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   STEP 3: UTILITIES
+========================================================== */
+.wrap {
+  width: min(1280px, 92%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.hand {
+  font-family: var(--font-hand);
+  color: var(--accent-light);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================
+   STEP 4: LOADER
+========================================================== */
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  background-color: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  transition: opacity 0.7s var(--ease-smooth), visibility 0.7s;
+}
+
+.loader.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-mark {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 44px;
+  letter-spacing: 0.02em;
+}
+
+.loader-mark i {
+  font-style: normal;
+  color: var(--accent-light);
+}
+
+.loader-bar {
+  width: 190px;
+  height: 1px;
+  background-color: var(--border-light);
+  overflow: hidden;
+}
+
+.loader-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background-color: var(--accent-light);
+  animation: fillBar 1.4s var(--ease-smooth) forwards;
+}
+
+@keyframes fillBar {
+  to {
+    width: 100%;
+  }
+}
+
+/* ==========================================================
+   STEP 5: NAVIGATION
+========================================================== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  border-bottom: 1px solid var(--border-light);
+  background-color: rgba(2, 4, 3, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.nav-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand .sq {
+  width: 11px;
+  height: 11px;
+  background-color: var(--accent-brown);
+  display: inline-block;
+}
+
+.brand i {
+  font-style: normal;
+  color: var(--accent-light);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-gray);
+  cursor: pointer;
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 0;
+  background-color: var(--accent-light);
+  transition: width 0.35s var(--ease-smooth);
+}
+
+.nav-links a:hover,
+.nav-links a.on {
+  color: var(--text-white);
+}
+
+.nav-links a:hover::after,
+.nav-links a.on::after {
+  width: 100%;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-gray);
+}
+
+.status .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent-light);
+  animation: pulseDot 2.2s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+}
+
+.burger {
+  display: none;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: 1px solid var(--border-light);
+  position: relative;
+  z-index: 1001;
+}
+
+.burger span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 1.5px;
+  background-color: var(--text-white);
+  transition: 0.35s var(--ease-smooth);
+}
+
+.burger span:nth-child(1) {
+  top: 15px;
+}
+.burger span:nth-child(2) {
+  top: 22px;
+}
+
+.burger.open span:nth-child(1) {
+  top: 19px;
+  transform: rotate(45deg);
+}
+.burger.open span:nth-child(2) {
+  top: 19px;
+  transform: rotate(-45deg);
+}
+
+/* ==========================================================
+   STEP 6: MOBILE MENU
+========================================================== */
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 950;
+  background-color: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8%;
+  transform: translateY(-102%);
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.menu.open {
+  transform: translateY(0);
+}
+
+.menu a {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(28px, 7vw, 48px);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-smooth), color 0.3s;
+}
+
+.menu.open a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu a small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-light);
+}
+
+.menu a:hover {
+  color: var(--accent-light);
+}
+
+/* ==========================================================
+   STEP 7: PAGE SYSTEM
+========================================================== */
+.page {
+  display: none;
+  padding-top: 72px;
+  min-height: 100vh;
+}
+
+.page.on {
+  display: block;
+  animation: pageEnter 0.7s var(--ease-smooth) forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================
+   STEP 8: SHARED SECTIONS
+========================================================== */
+.sec {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(44px, 6vw, 72px);
+}
+
+.sec-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sec-label::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background-color: var(--accent-brown);
+}
+
+.sec-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-top: 16px;
+}
+
+.sec-count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* right side of a section head (button + count) */
+.sec-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+/* ==========================================================
+   STEP 9: SCROLL REVEAL
+========================================================== */
+.rv {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.9s var(--ease-smooth);
+}
+.rv.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rv-l {
+  opacity: 0;
+  transform: translateX(-34px);
+  transition: opacity 0.8s ease, transform 0.9s var(--ease-smooth);
+}
+.rv-l.in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rv-r {
+  opacity: 0;
+  transform: translateX(34px);
+  transition: opacity 0.8s ease, transform 0.9s var(--ease-smooth);
+}
+.rv-r.in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mask {
+  overflow: hidden;
+  display: block;
+}
+
+.mask > span {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 1s var(--ease-smooth);
+}
+
+.in .mask > span,
+.mask.in > span {
+  transform: translateY(0);
+}
+
+/* ==========================================================
+   STEP 10: BUTTONS
+========================================================== */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 16px 30px;
+  border: 1px solid var(--text-white);
+  background-color: transparent;
+  color: var(--text-white);
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.btn i {
+  font-style: normal;
+  transition: transform 0.35s var(--ease-smooth);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--accent-brown);
+  transform: translateX(-101%);
+  transition: transform 0.45s var(--ease-smooth);
+  z-index: 0;
+}
+
+.btn span,
+.btn i {
+  position: relative;
+  z-index: 1;
+}
+
+.btn:hover {
+  border-color: var(--accent-brown);
+}
+
+.btn:hover::before {
+  transform: translateX(0);
+}
+
+.btn:hover i {
+  transform: translateX(6px);
+}
+
+.btn.solid {
+  background-color: var(--accent-brown);
+  border-color: var(--accent-brown);
+}
+
+.btn.solid::before {
+  background-color: var(--accent-light);
+}
+
+/* ==========================================================
+   STEP 11: HERO
+========================================================== */
+.hero {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding-top: 60px;
+  padding-bottom: 30px;
+}
+
+.hero-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: clamp(30px, 5vw, 60px);
+}
+
+.hero-row span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-size: clamp(56px, 12vw, 150px);
+  text-transform: uppercase;
+}
+
+.hero h1 .thin {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-white);
+}
+
+.hero h1 .ac {
+  color: var(--accent-light);
+}
+
+.hero-role {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--text-gray);
+}
+
+.hero-role b {
+  color: var(--text-white);
+  font-weight: 400;
+}
+
+.hero-note {
+  margin-top: 18px;
+  font-size: 24px;
+  transform: rotate(-2deg);
+  display: inline-block;
+}
+
+.hero-desc {
+  max-width: 340px;
+  text-align: right;
+  color: var(--text-gray);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-desc .badge {
+  width: 96px;
+  height: 96px;
+  margin: 0 0 18px auto;
+  animation: spinBadge 16s linear infinite;
+}
+
+.hero-desc .badge text {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2.6px;
+  fill: var(--text-gray);
+}
+
+.hero-desc .badge .mid {
+  fill: var(--accent-light);
+  font-size: 18px;
+}
+
+@keyframes spinBadge {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-meta {
+  margin-top: clamp(40px, 6vw, 70px);
+  border-top: 1px solid var(--border-light);
+  padding-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.hm b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.hm p {
+  font-size: 14px;
+  color: var(--text-white);
+}
+
+/* ==========================================================
+   STEP 12: HOME — INTRO, TILES, FEATURED
+========================================================== */
+.intro {
+  max-width: 820px;
+  margin-top: clamp(60px, 8vw, 100px);
+}
+
+.intro p {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(20px, 2.6vw, 30px);
+  line-height: 1.5;
+  color: var(--text-white);
+}
+
+.intro p i {
+  font-style: normal;
+  color: var(--accent-light);
+}
+
+.intro .sub {
+  margin-top: 22px;
+  color: var(--text-muted);
+  font-size: 14px;
+  max-width: 520px;
+}
+
+.tiles {
+  margin-top: clamp(60px, 8vw, 90px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-light);
+}
+
+.tile {
+  border-right: 1px solid var(--border-light);
+  padding: 34px 28px 40px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.tile:last-child {
+  border-right: none;
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-card);
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease-smooth);
+  z-index: 0;
+}
+
+.tile:hover::before {
+  transform: translateY(0);
+}
+
+.tile > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tile .no {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-light);
+}
+
+.tile h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 26px;
+  margin: 40px 0 10px;
+  text-transform: uppercase;
+}
+
+.tile p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.tile .go {
+  margin-top: 34px;
+  display: flex;
+  justify-content: flex-end;
+  color: var(--text-muted);
+  font-size: 20px;
+  transition: transform 0.4s var(--ease-smooth), color 0.3s;
+}
+
+.tile:hover .go {
+  transform: translate(6px, -6px);
+  color: var(--accent-light);
+}
+
+/* featured: square image left, content + button right */
+.feat {
+  margin-top: clamp(60px, 8vw, 90px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-card);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.feat-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+.feat-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease-smooth);
+  filter: saturate(0.9);
+}
+
+.feat:hover .feat-media img {
+  transform: scale(1.06);
+}
+
+.feat-body {
+  padding: clamp(30px, 4vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.feat-body small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+}
+
+.feat-body h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(26px, 3.4vw, 40px);
+  text-transform: uppercase;
+  margin: 16px 0 14px;
+}
+
+.feat-body p {
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 44ch;
+  margin-bottom: 34px;
+}
+
+.feat-body .btn {
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+/* ==========================================================
+   STEP 13: ABOUT
+========================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) 1fr;
+  gap: clamp(40px, 6vw, 90px);
+  align-items: start;
+}
+
+.about-photo {
+  position: sticky;
+  top: 110px;
+}
+
+.about-photo .frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.about-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  animation: kenBurns 16s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.about-photo .frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(2, 4, 3, 0.35), transparent 40%);
+}
+
+.about-cap {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.about-lead {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(22px, 2.8vw, 32px);
+  line-height: 1.45;
+  margin-bottom: 28px;
+}
+
+.about-lead i {
+  font-style: normal;
+  color: var(--accent-light);
+}
+
+.about-body {
+  color: var(--text-gray);
+  max-width: 60ch;
+  margin-bottom: 16px;
+}
+
+.sign {
+  font-size: 36px;
+  transform: rotate(-3deg);
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background-color: var(--border-light);
+  border: 1px solid var(--border-light);
+  margin: 40px 0;
+}
+
+.fact {
+  background-color: var(--bg-card);
+  padding: 22px 24px;
+}
+
+.fact b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.fact p {
+  font-size: 15px;
+}
+
+.stats {
+  display: flex;
+  gap: clamp(30px, 5vw, 70px);
+  border-top: 1px solid var(--border-light);
+  padding-top: 34px;
+  flex-wrap: wrap;
+}
+
+.stat .num {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(38px, 5vw, 56px);
+  line-height: 1;
+}
+
+.stat .num sup {
+  color: var(--accent-light);
+  font-size: 0.6em;
+}
+
+.stat p {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* ==========================================================
+   STEP 14: SKILLS — meters + core stack
+========================================================== */
+.skill-cols {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+/* one skill row: name | dots | level */
+.srow {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.srow .nm {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.srow .lv {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  min-width: 90px;
+  text-align: right;
+}
+
+/* 5-dot level meter */
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--border-light);
+  display: block;
+}
+
+.dots i.f {
+  background-color: var(--accent-light);
+}
+
+/* generic tag pill (core stack, hobbies) */
+.htags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.htag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-gray);
+  border: 1px solid var(--border-light);
+  padding: 7px 14px;
+  display: inline-block;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.htag:hover {
+  border-color: var(--accent-light);
+  color: var(--text-white);
+}
+
+.res-note {
+  color: var(--text-gray);
+  font-size: 15px;
+}
+
+/* ==========================================================
+   STEP 15: PROJECTS
+========================================================== */
+.prow {
+  display: grid;
+  grid-template-columns: 70px 1fr 320px 60px;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+  padding: 34px 0;
+  border-top: 1px solid var(--border-light);
+  cursor: pointer;
+}
+
+.prow:last-child {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.prow .no {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.prow h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(24px, 3vw, 34px);
+  text-transform: uppercase;
+  transition: transform 0.5s var(--ease-smooth), color 0.3s;
+}
+
+.prow .desc {
+  color: var(--text-muted);
+  font-size: 14px;
+  max-width: 52ch;
+  margin-top: 8px;
+}
+
+.prow .tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.prow .tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-gray);
+  border: 1px solid var(--border-light);
+  padding: 5px 10px;
+}
+
+.prow .ph {
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.prow .ph img {
+  width: 100%;
+  aspect-ratio: var(--img-ratio);
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-smooth);
+  filter: saturate(0.8);
+}
+
+.prow .arrow {
+  justify-self: end;
+  font-size: 24px;
+  color: var(--text-muted);
+  transition: transform 0.4s var(--ease-smooth), color 0.3s;
+}
+
+.prow:hover .no {
+  color: var(--accent-light);
+}
+
+.prow:hover h3 {
+  transform: translateX(10px);
+  color: var(--accent-light);
+}
+
+.prow:hover .ph img {
+  transform: scale(1.08);
+}
+
+.prow:hover .arrow {
+  transform: translate(6px, -6px);
+  color: var(--accent-light);
+}
+
+/* ==========================================================
+   STEP 16: GALLERY — uniform ratio
+========================================================== */
+.gal {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.gal .it {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  aspect-ratio: var(--img-ratio);
+}
+
+.gal .it img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-smooth);
+  filter: saturate(0.85);
+}
+
+.gal .it:hover img {
+  transform: scale(1.07);
+}
+
+.gal .it .cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  background: linear-gradient(to top, rgba(2, 4, 3, 0.85), transparent);
+  transform: translateY(100%);
+  transition: transform 0.5s var(--ease-smooth);
+}
+
+.gal .it:hover .cap {
+  transform: translateY(0);
+}
+
+/* ==========================================================
+   STEP 17: RESUME — timelines, languages
+========================================================== */
+.res-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+/* small section heading inside resume */
+.res-h {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin: 44px 0 22px;
+}
+
+.res-h:first-child {
+  margin-top: 0;
+}
+
+/* vertical timeline */
+.tl {
+  position: relative;
+  padding-left: 28px;
+  border-left: 1px solid var(--border-light);
+}
+
+.tl-item {
+  position: relative;
+  padding-bottom: 36px;
+}
+
+.tl-item:last-child {
+  padding-bottom: 0;
+}
+
+/* timeline dot */
+.tl-item::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-brown);
+  box-shadow: 0 0 0 3px var(--bg-main);
+}
+
+.tl-item h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.tl-item .where {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-top: 6px;
+}
+
+.tl-item .when {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tl-item ul {
+  list-style: none;
+  margin-top: 12px;
+}
+
+.tl-item li {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding-left: 18px;
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.tl-item li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--accent-light);
+}
+
+/* language rows */
+.lrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.lrow span {
+  font-size: 15px;
+}
+
+.lrow em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ==========================================================
+   STEP 18: CONTACT
+========================================================== */
+.contact-hero {
+  padding-top: var(--section-padding);
+  padding-bottom: 60px;
+}
+
+.contact-hero h1 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(44px, 9vw, 110px);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.contact-hero h1 .thin {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-white);
+}
+
+.contact-hero h1 i {
+  font-style: normal;
+  color: var(--accent-light);
+}
+
+.mail-big {
+  display: inline-block;
+  margin-top: 40px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(20px, 3.4vw, 40px);
+  color: var(--text-white);
+  position: relative;
+  padding-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+.mail-big::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-light);
+}
+
+.mail-big::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--accent-light);
+  z-index: 1;
+  transition: width 0.5s var(--ease-smooth);
+}
+
+.mail-big:hover {
+  color: var(--accent-light);
+}
+
+.mail-big:hover::before {
+  width: 100%;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(40px, 6vw, 80px);
+  padding-bottom: var(--section-padding);
+}
+
+.cinfo .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.cinfo .row b {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.cinfo .row a,
+.cinfo .row span {
+  font-size: 15px;
+  color: var(--text-white);
+  transition: color 0.3s ease;
+}
+
+.cinfo .row a:hover {
+  color: var(--accent-light);
+}
+
+.cinfo .row .ok {
+  color: #8FBF8F;
+}
+
+.cform .field {
+  margin-bottom: 30px;
+}
+
+.cform label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.cform input,
+.cform textarea {
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  padding: 10px 0;
+  transition: border-color 0.3s ease;
+  resize: vertical;
+}
+
+.cform input::placeholder,
+.cform textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.cform input:focus,
+.cform textarea:focus {
+  outline: none;
+  border-color: var(--accent-light);
+}
+
+/* ==========================================================
+   STEP 19: FOOTER
+========================================================== */
+.foot {
+  border-top: 1px solid var(--border-light);
+  padding: 34px 0;
+}
+
+.foot-in {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.foot p,
+.foot a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.foot a {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.foot a:hover {
+  color: var(--accent-light);
+}
+
+.foot .hand {
+  font-size: 20px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ==========================================================
+   STEP 20: RESPONSIVE — TABLET
+========================================================== */
+@media (max-width: 1024px) {
+  .prow {
+    grid-template-columns: 50px 1fr 60px;
+  }
+
+  .prow .ph {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .feat {
+    grid-template-columns: 1fr;
+  }
+
+  .feat-body .btn {
+    align-self: flex-start;
+  }
+
+  .skill-cols,
+  .res-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================
+   STEP 21: RESPONSIVE — MOBILE
+========================================================== */
+@media (max-width: 820px) {
+  .nav-links,
+  .nav-right .status {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-desc {
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .hero-desc .badge {
+    margin: 0 0 18px 0;
+  }
+
+  .hero-meta {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    position: static;
+  }
+
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .tile {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .gal {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sec-side {
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================
+   STEP 22: REDUCED MOTION
+========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rv,
+  .rv-l,
+  .rv-r {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mask > span {
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-mark">DK<i>.</i></div>
+  <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="wrap nav-in">
+    <div class="brand" data-go="home"><span class="sq"></span>DISHANT<i>.</i>K</div>
+    <ul class="nav-links">
+      <li><a data-go="home" class="on">Home</a></li>
+      <li><a data-go="about">About</a></li>
+      <li><a data-go="skills">Skills</a></li>
+      <li><a data-go="projects">Projects</a></li>
+      <li><a data-go="gallery">Gallery</a></li>
+      <li><a data-go="resume">Resume</a></li>
+      <li><a data-go="contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="status"><span class="dot"></span>Open to internships</span>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<nav class="menu" id="menu">
+  <a data-go="home" style="transition-delay: 0.06s"><small>01</small>Home</a>
+  <a data-go="about" style="transition-delay: 0.11s"><small>02</small>About</a>
+  <a data-go="skills" style="transition-delay: 0.16s"><small>03</small>Skills</a>
+  <a data-go="projects" style="transition-delay: 0.21s"><small>04</small>Projects</a>
+  <a data-go="gallery" style="transition-delay: 0.26s"><small>05</small>Gallery</a>
+  <a data-go="resume" style="transition-delay: 0.31s"><small>06</small>Resume</a>
+  <a data-go="contact" style="transition-delay: 0.36s"><small>07</small>Contact</a>
+</nav>
+
+<!-- ================= HOME ================= -->
+<div class="page on" id="home">
+  <section class="wrap hero">
+    <div class="hero-row">
+      <span>Portfolio — 2026</span>
+      <span>Generative AI × Web</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1>
+          <span class="mask in"><span>Dishant</span></span>
+          <span class="mask in"><span class="thin">Kumar<span class="ac">.</span></span></span>
+        </h1>
+        <div class="hero-role mono">
+          <span>/</span><b id="roleSwap">Generative AI Specialist</b>
+        </div>
+        <span class="hand hero-note">still a student, still shipping —</span>
+      </div>
+
+      <div class="hero-desc">
+        <svg class="badge" viewBox="0 0 100 100">
+          <defs><path id="circ" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+          <text><textPath href="#circ">MADE BY HAND · CODED WITH CARE · MADE BY HAND ·</textPath></text>
+          <text x="50" y="56" text-anchor="middle" class="mid">↓</text>
+        </svg>
+        <p>Building intelligent web experiences where generative AI meets clean, thoughtful design.</p>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hm"><b>Role</b><p>AI & Web Developer</p></div>
+      <div class="hm"><b>Focus</b><p>Web · AI · Video</p></div>
+      <div class="hm"><b>Education</b><p>BCA · GTU · Sem 5</p></div>
+      <div class="hm"><b>Based in</b><p>Ahmedabad, India</p></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" style="padding-top: clamp(60px, 8vw, 100px)">
+    <div class="intro rv">
+      <p>I turn ideas into <i>intelligent, working products</i> — from AI chatbots to wellness platforms, built hands-on and shipped with care.</p>
+      <p class="sub">Self-driven developer from Ahmedabad, exploring the edge of generative AI and the web. Currently looking for an internship to grow with a real team.</p>
+    </div>
+
+    <div class="tiles">
+      <div class="tile rv" data-go="projects">
+        <span class="no">01</span>
+        <h3>Projects</h3>
+        <p>AI chatbot, wellness platform & more.</p>
+        <div class="go">→</div>
+      </div>
+      <div class="tile rv" data-go="resume" style="transition-delay: 0.1s">
+        <span class="no">02</span>
+        <h3>Resume</h3>
+        <p>Experience, education & the full story.</p>
+        <div class="go">→</div>
+      </div>
+      <div class="tile rv" data-go="gallery" style="transition-delay: 0.2s">
+        <span class="no">03</span>
+        <h3>Gallery</h3>
+        <p>A visual collection of my work.</p>
+        <div class="go">→</div>
+      </div>
+    </div>
+
+    <div class="feat rv" data-go="projects">
+      <div class="feat-media">
+        <img src="img2.jpg" alt="Golu AI Agent" onerror="this.src='https://picsum.photos/seed/golu-square/900/900'">
+      </div>
+      <div class="feat-body">
+        <small>Featured Project</small>
+        <h3>Golu — AI Agent</h3>
+        <p>A conversational AI that remembers context and talks like a real assistant. My favourite build so far.</p>
+        <span class="btn"><span>View Case</span><i>→</i></span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="page" id="about">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label rv">About</div>
+        <h2 class="sec-title"><span class="mask"><span>The person behind the work</span></span></h2>
+      </div>
+      <span class="sec-count rv">( 01 )</span>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-photo rv-l">
+        <div class="frame">
+          <img src="img1.jpg" alt="Dishant Kumar" onerror="this.src='https://picsum.photos/seed/dishant-portrait/700/880'">
+        </div>
+        <div class="about-cap"><span>Dishant Kumar</span><span>Ahmedabad</span></div>
+      </div>
+
+      <div class="rv-r">
+        <p class="about-lead">A curious developer blending <i>generative AI</i> with the web to build creative, modern, user-centered experiences.</p>
+        <p class="about-body">I'm Dishant Kumar — a BCA student at Lokmanya College (GTU, Ahmedabad) and a self-driven builder. I've designed and shipped 3–4 websites on my own, taking one all the way from concept to live deployment.</p>
+        <p class="about-body">I use AI tools to explore ideas and accelerate learning — not as a shortcut. Right now I'm looking for an internship where I can grow technically, gain industry experience, and contribute to a real team.</p>
+        <span class="hand sign">— Dishant</span>
+
+        <div class="facts">
+          <div class="fact"><b>Degree</b><p>BCA · GTU</p></div>
+          <div class="fact"><b>College</b><p>Lokmanya, Ahmedabad</p></div>
+          <div class="fact"><b>Year</b><p>5th Semester</p></div>
+          <div class="fact"><b>Languages</b><p>Hindi · Gujarati · English</p></div>
+          <div class="fact"><b>Beyond code</b><p>Cinematography · Photography</p></div>
+          <div class="fact"><b>Availability</b><p>Open to internships</p></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="num"><span class="count" data-n="4">0</span><sup>+</sup></div><p>Websites Built</p></div>
+          <div class="stat"><div class="num"><span class="count" data-n="1">0</span><sup>×</sup></div><p>Shipped Live</p></div>
+          <div class="stat"><div class="num"><span class="count" data-n="1000">0</span><sup>+</sup></div><p>Hours of Code</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SKILLS ================= -->
+<div class="page" id="skills">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label rv">Skills</div>
+        <h2 class="sec-title"><span class="mask"><span>What I work with</span></span></h2>
+      </div>
+      <span class="sec-count rv">( 02 )</span>
+    </div>
+
+    <div class="skill-cols">
+      <div class="rv-l">
+        <h3 class="res-h">Skill levels</h3>
+        <div class="skill-list">
+          <div class="srow"><span class="nm">Web Designing</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="lv">Skillful</span></div>
+          <div class="srow"><span class="nm">Video Editing</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="lv">Skillful</span></div>
+          <div class="srow"><span class="nm">Social Media Management</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="lv">Skillful</span></div>
+          <div class="srow"><span class="nm">Prompt Writing</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><span class="lv">Experienced</span></div>
+          <div class="srow"><span class="nm">Image Generation</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><span class="lv">Experienced</span></div>
+          <div class="srow"><span class="nm">AI Tools</span><span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><span class="lv">Experienced</span></div>
+        </div>
+      </div>
+
+      <div class="rv-r">
+        <h3 class="res-h">Core stack</h3>
+        <div class="htags">
+          <span class="htag">HTML</span>
+          <span class="htag">CSS</span>
+          <span class="htag">JavaScript</span>
+        </div>
+        <p class="res-note" style="margin-top: 28px">Everything above was learned by building real things — websites shipped, videos cut, prompts refined — not by watching tutorials.</p>
+        <span class="hand sign">learn by doing —</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PROJECTS ================= -->
+<div class="page" id="projects">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label rv">Selected Work</div>
+        <h2 class="sec-title"><span class="mask"><span>Projects</span></span></h2>
+      </div>
+      <span class="sec-count rv">( 03 )</span>
+    </div>
+
+    <div class="plist">
+      <div class="prow rv">
+        <span class="no">01</span>
+        <div>
+          <h3>Golu — AI Agent</h3>
+          <p class="desc">An intelligent conversational chatbot that holds natural, context-aware discussions and responds like a real assistant.</p>
+          <div class="tags"><span class="tag">Generative AI</span><span class="tag">Chatbot</span><span class="tag">Web App</span></div>
+        </div>
+        <div class="ph"><img src="img2.jpg" alt="Golu AI chatbot" onerror="this.src='https://picsum.photos/seed/golu-agent/800/500'"></div>
+        <span class="arrow">↗</span>
+      </div>
+
+      <div class="prow rv">
+        <span class="no">02</span>
+        <div>
+          <h3>YogaVerse</h3>
+          <p class="desc">A holistic wellness platform — BMI analysis, stress reduction, guided yoga and personalised diet plans in one place.</p>
+          <div class="tags"><span class="tag">AI Integration</span><span class="tag">Wellness</span><span class="tag">Health</span></div>
+        </div>
+        <div class="ph"><img src="img3.jpg" alt="YogaVerse platform" onerror="this.src='https://picsum.photos/seed/yogaverse-app/800/500'"></div>
+        <span class="arrow">↗</span>
+      </div>
+
+      <div class="prow rv">
+        <span class="no">03</span>
+        <div>
+          <h3>Untitled — In Progress</h3>
+          <p class="desc">A new AI-powered application currently under development. Something bigger is on the way.</p>
+          <div class="tags"><span class="tag">Generative AI</span><span class="tag">Coming Soon</span></div>
+        </div>
+        <div class="ph"><img src="img4.jpg" alt="Upcoming project" onerror="this.src='https://picsum.photos/seed/upcoming-app/800/500'"></div>
+        <span class="arrow">↗</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= GALLERY ================= -->
+<div class="page" id="gallery">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label rv">Gallery</div>
+        <h2 class="sec-title"><span class="mask"><span>Visual archive</span></span></h2>
+      </div>
+      <span class="sec-count rv">( 04 )</span>
+    </div>
+
+    <div class="gal">
+      <div class="it rv"><img src="img5.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-01/800/500'"><span class="cap">Frame 01</span></div>
+      <div class="it rv" style="transition-delay: 0.06s"><img src="img6.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-02/800/500'"><span class="cap">Frame 02</span></div>
+      <div class="it rv"><img src="img7.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-03/800/500'"><span class="cap">Frame 03</span></div>
+      <div class="it rv" style="transition-delay: 0.06s"><img src="img8.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-04/800/500'"><span class="cap">Frame 04</span></div>
+      <div class="it rv"><img src="img9.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-05/800/500'"><span class="cap">Frame 05</span></div>
+      <div class="it rv" style="transition-delay: 0.06s"><img src="img10.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-06/800/500'"><span class="cap">Frame 06</span></div>
+      <div class="it rv"><img src="img11.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-07/800/500'"><span class="cap">Frame 07</span></div>
+      <div class="it rv" style="transition-delay: 0.06s"><img src="img12.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-08/800/500'"><span class="cap">Frame 08</span></div>
+      <div class="it rv" style="transition-delay: 0.06s"><img src="img41.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-08/800/500'"><span class="cap">Frame 08</span></div>
+      <div class="it rv" style="transition-delay: 0.06s"><img src="img51.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-08/800/500'"><span class="cap">Frame 08</span></div>
+      <div class="it rv" style="transition-delay: 0.06s"><img src="img61.jpg" alt="" onerror="this.src='https://picsum.photos/seed/frame-08/800/500'"><span class="cap">Frame 08</span></div>
+
+
+    </div>
+  </section>
+</div>
+
+<!-- ================= RESUME ================= -->
+<div class="page" id="resume">
+  <section class="wrap sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-label rv">Resume</div>
+        <h2 class="sec-title"><span class="mask"><span>On paper</span></span></h2>
+      </div>
+      <div class="sec-side rv">
+        <a class="btn" href="Dishant_Kumar_Resume.pdf" download><span>Download PDF</span><i>↓</i></a>
+        <span class="sec-count">( 05 )</span>
+      </div>
+    </div>
+
+    <p class="about-lead rv" style="max-width: 900px; margin-bottom: 60px">Generative AI specialist and web developer focused on <i>creative, modern, user-centered</i> digital experiences — building and publishing websites independently, and using AI to learn faster, never to skip thinking.</p>
+
+    <div class="res-grid">
+      <!-- left: experience + education -->
+      <div class="rv-l">
+        <h3 class="res-h">Experience</h3>
+        <div class="tl">
+          <div class="tl-item">
+            <h4>Independent Web Design Projects</h4>
+            <div class="where">Ahmedabad, India · Self-driven</div>
+            <div class="when">2024 — Present</div>
+            <ul>
+              <li>Designed & built 3–4 websites solo with HTML, CSS & JavaScript.</li>
+              <li>Took one website from concept all the way to live deployment.</li>
+              <li>Used AI for ideation, research & learning — never copy-paste.</li>
+              <li>Continuously exploring new AI tools, prompting & design trends.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="res-h">Education</h3>
+        <div class="tl">
+          <div class="tl-item">
+            <h4>BCA — Bachelor of Computer Applications</h4>
+            <div class="where">Lokmanya College · GTU, Ahmedabad</div>
+            <div class="when">Sept 2024 — Present · 5th Semester</div>
+            <ul>
+              <li>Focus: Web Development, Mobile Apps & Artificial Intelligence.</li>
+            </ul>
+          </div>
+          <div class="tl-item">
+            <h4>12th Grade — Higher Secondary</h4>
+            <div class="where">Gurukrupa English School, Ahmedabad</div>
+            <div class="when">Jul 2023 — Mar 2024</div>
+            <ul>
+              <li>Where the early interest in web designing & AI first started.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- right: languages, hobbies, goal -->
+      <div class="rv-r">
+        <h3 class="res-h">Languages</h3>
+        <div class="lang-list">
+          <div class="lrow"><span>English</span><em>Native</em></div>
+          <div class="lrow"><span>Gujarati</span><em>Highly proficient</em></div>
+          <div class="lrow"><span>Hindi</span><em>Very good</em></div>
+        </div>
+
+        <h3 class="res-h">Beyond code</h3>
+        <div class="htags">
+          <span class="htag">Movies</span>
+          <span class="htag">Cinematography</span>
+          <span class="htag">Photography</span>
+        </div>
+
+        <h3 class="res-h">Looking for</h3>
+        <p class="res-note">An internship where I can grow technically, gain hands-on industry experience, and contribute meaningfully to a team.</p>
+        <span class="hand sign">— Dishant</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<div class="page" id="contact">
+  <section class="wrap contact-hero">
+    <div class="sec-label rv">Contact</div>
+    <h1 style="margin-top: 20px">
+      <span class="mask"><span>Have an idea?</span></span>
+      <span class="mask"><span class="thin">Let's</span> <i>build it.</i></span>
+    </h1>
+    <a class="mail-big rv" href="mailto:dishantprajapat0@gmail.com">dishantprajapat0@gmail.com</a>
+  </section>
+
+  <section class="wrap contact-grid">
+    <div class="cinfo rv-l">
+      <div class="row"><b>Email</b><a href="mailto:dishantprajapat0@gmail.com">dishantprajapat0@gmail.com</a></div>
+      <div class="row"><b>Phone</b><a href="tel:+918000253268">+91 80002 53268</a></div>
+      <div class="row"><b>Location</b><span>Ahmedabad, Gujarat</span></div>
+      <div class="row"><b>Status</b><span class="ok">Open to internships & projects</span></div>
+      <div class="row"><b>Response</b><span>Within 24 hours</span></div>
+    </div>
+
+    <form class="cform rv-r" id="cform">
+      <div class="field"><label for="name">Your name</label><input id="name" type="text" placeholder="John Doe" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com" required></div>
+      <div class="field"><label for="msg">Project details</label><textarea id="msg" rows="4" placeholder="Tell me about your idea..." required></textarea></div>
+      <button class="btn solid" type="submit"><span>Send Message</span><i>→</i></button>
+    </form>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span id="year">2026</span> Dishant Kumar</p>
+    <span class="hand">hand-coded, no templates — promise.</span>
+    <a id="toTop">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
